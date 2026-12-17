@@ -3,6 +3,7 @@ import profile from './assets/profile.jpg';
 
 const experience = [
   {
+    id: 'polyplastics',
     role: 'Graduate Engineer Trainee (AI Developer)',
     company: 'Polyplastics Industries (India) Pvt. Ltd.',
     period: 'Present',
@@ -13,6 +14,7 @@ const experience = [
     ],
   },
   {
+    id: 'orangemantra',
     role: 'Development Trainee',
     company: 'OrangeMantra',
     period: 'July–August 2025',
@@ -67,7 +69,6 @@ function App() {
         <div className="shell header-inner">
           <a className="wordmark" href="#top">Nitin Sharma</a>
           <nav aria-label="Portfolio sections">
-            <a href="#about">About</a>
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
@@ -82,36 +83,38 @@ function App() {
           <div>
             <h1 id="name">Nitin Sharma</h1>
             <p className="role">AI Developer</p>
-            <p className="intro">I build Python-based tools that use machine learning to inspect automotive parts, work with documents, and route customer complaints. My experience spans real-time computer vision on production lines, document-based generative AI, and deploying models through APIs.</p>
+            <p className="intro">I build Python applications for industrial computer vision, document automation, and AI-assisted workflows.</p>
+            <p className="current-role">Currently a Graduate Engineer Trainee at <a href="#polyplastics">Polyplastics Industries</a>.</p>
             <div className="hero-actions">
               <a className="button" href="#projects">View projects</a>
               <a href="#contact">Get in touch</a>
             </div>
           </div>
-          <div className="portrait">
-            <img src={profile} alt="Nitin Sharma" width="200" height="200" />
-          </div>
+          <img className="portrait" src={profile} alt="Nitin Sharma" width="640" height="640" />
         </section>
 
         <section id="ai-focus" className="resume-section">
-          <h2>What I Build</h2>
-          <ul className="focus-list">
-            <li><strong>Computer vision:</strong> Helped build real-time defect detection with YOLO, OpenCV, and PyTorch for <a href="#experience">automotive production lines</a>.</li>
-            <li><strong>Generative AI and search:</strong> Adapted a <a href="#proposal-assistant">Bedrock RAG pipeline</a> to turn source documents into proposal and presentation content.</li>
-            <li><strong>AI agents and APIs:</strong> Used LangGraph and FastAPI to <a href="#aivao">triage and route customer complaints</a> in a pharmaceutical quality management system.</li>
-          </ul>
+          <h2>Areas of Focus</h2>
+          <dl className="focus-list">
+            <dt>Computer Vision</dt>
+            <dd>Real-time defect detection for <a href="#polyplastics">automotive production lines</a> using YOLO, OpenCV, and PyTorch.</dd>
+            <dt>Generative AI</dt>
+            <dd>Document retrieval and proposal drafting with an <a href="#proposal-assistant">Amazon Bedrock RAG pipeline</a>.</dd>
+            <dt>AI Agents</dt>
+            <dd><a href="#aivao">Complaint triage and routing</a> with LangGraph, Groq-hosted models, and FastAPI.</dd>
+            <dt>Industrial Analytics</dt>
+            <dd>Live monitoring of injection pressure, shot counts, and cycle times using MQTT, Streamlit, and Grafana.</dd>
+          </dl>
         </section>
 
         <section id="experience" className="resume-section">
           <h2>Experience</h2>
-          {experience.map(({ role, company, period, details }) => (
-            <article className="experience-row" key={company}>
-              <div>
-                <h3>{role}</h3>
-                <p className="company">{company}</p>
-                <p className="metadata">{period}</p>
-                <ul className="details">{details.map(detail => <li key={detail}>{detail}</li>)}</ul>
-              </div>
+          {experience.map(({ id, role, company, period, details }) => (
+            <article className="experience-row" id={id} key={id}>
+              <h3>{role}</h3>
+              <p className="company">{company}</p>
+              <p className="metadata">{period}</p>
+              <ul className="details">{details.map(detail => <li key={detail}>{detail}</li>)}</ul>
             </article>
           ))}
         </section>

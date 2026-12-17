@@ -44,10 +44,10 @@ nav a:hover { text-decoration: underline; }
   padding-block: clamp(2rem, 7vw, 3.5rem);
 }
 .role { color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-block: 0.3rem 0.75rem; }
-.intro { max-width: 55ch; color: var(--muted); }
+.intro { max-width: 47ch; }
+.current-role { margin-top: 0.55rem; color: var(--muted); font-size: 0.95rem; }
 .hero-actions { gap: 0.65rem 1rem; margin-top: 1.2rem; }
-.portrait { width: clamp(6rem, 20vw, 9rem); flex: none; }
-.portrait img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0.35rem; }
+.portrait { display: block; width: clamp(8rem, 24vw, 12rem); height: auto; flex: none; border: 1px solid var(--line); border-radius: 0.35rem; }
 .button {
   display: inline-block;
   padding: 0.45rem 0.85rem;
@@ -63,12 +63,15 @@ nav a:hover { text-decoration: underline; }
 .button:hover { background: var(--accent-dark); color: var(--background); }
 
 .resume-section { border-top: 1px solid var(--line); padding-block: 1.75rem; scroll-margin-top: 1rem; }
-.focus-list, .details { margin: 0; padding-left: 1.25rem; }
-.focus-list li + li, .details li + li { margin-top: 0.45rem; }
+.focus-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.55rem 1.4rem; margin: 0; }
+.focus-list dt { font-weight: 700; }
+.focus-list dd { margin: 0; color: var(--muted); }
+.details { margin: 0; padding-left: 1.25rem; }
+.details li + li { margin-top: 0.45rem; }
 .company { margin-top: 0.2rem; }
 .metadata { color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
 .experience-row .details, .project p:last-child { margin-top: 0.55rem; }
-.project { scroll-margin-top: 1rem; }
+.experience-row, .project { scroll-margin-top: 1rem; }
 .experience-row + .experience-row, .project + .project, .credentials article + article { margin-top: 1.2rem; }
 .skills { margin: 0; padding-left: 1.25rem; columns: 2; column-gap: 2rem; }
 .skills li { break-inside: avoid; margin-bottom: 0.3rem; }
@@ -84,6 +87,8 @@ form button { justify-self: start; }
 
 @media (max-width: 32rem) {
   .hero { flex-direction: column-reverse; align-items: flex-start; gap: 0.8rem; }
+  .focus-list { grid-template-columns: minmax(0, 1fr); row-gap: 0.2rem; }
+  .focus-list dd + dt { margin-top: 0.45rem; }
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .skills { columns: 1; }
 }
